@@ -12,17 +12,17 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.List;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
-import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * Pruebas unitarias de {@link BeerServiceImpl}.
+ *
+ * <p>Solo cubre {@code save}: {@code update}, {@code delete}, {@code findAll} y {@code findById}
+ * están pendientes de implementar y se probarán cuando tengan comportamiento real.</p>
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("BeerServiceImpl")
@@ -57,12 +57,21 @@ class BeerServiceImplTest {
     private BeerEntity createEntity(Long id) {
         BeerEntity entity = new BeerEntity();
         entity.setId(id);
+        entity.setBrand("Corona");
+        entity.setCompany("Moctezuma");
+        entity.setType("Lager");
+        entity.setColor("Dorado");
+        entity.setMililiters(355);
+        entity.setAbv(4.5f);
+        entity.setFlavour("Suave");
+        entity.setOlor("Cebada");
+        entity.setPaisDeOrigen("México");
         return entity;
     }
 
     @Test
-    @DisplayName("Debe guardar la entidad con el id del DTO y devolver un DTO con el id guardado")
-    void givenValidDto_whenSave_thenSavesEntityAndReturnsDtoWithId() {
+    @DisplayName("Debe mapear todos los campos del DTO a la entidad y devolverlos en el DTO guardado")
+    void givenValidDto_whenSave_thenMapsAllFieldsBothWays() {
         // 1. GIVEN
         given(beerRepository.save(any(BeerEntity.class))).willReturn(createEntity(ID));
 
@@ -71,24 +80,8 @@ class BeerServiceImplTest {
 
         // 3. THEN
         then(beerRepository).should().save(entityCaptor.capture());
-        assertThat(entityCaptor.getValue().getId()).isEqualTo(7L);
-        assertThat(result.getId()).isEqualTo(ID);
-    }
-
-    @Test
-    @DisplayName("Debe devolver solo el id: el resto de campos no se mapean todavía")
-    void givenValidDto_whenSave_thenOnlyIdIsMapped() {
-        // 1. GIVEN
-        given(beerRepository.save(any(BeerEntity.class))).willReturn(createEntity(ID));
-
-        // 2. WHEN
-        BeerDTO result = sut.save(createDto(null));
-
-        // 3. THEN
-        then(beerRepository).should().save(entityCaptor.capture());
-        assertThat(entityCaptor.getValue().getBrand()).isNull();
-        assertThat(result.getBrand()).isNull();
-        assertThat(result.getMililiters()).isZero();
+        assertThat(entityCaptor.getValue()).usingRecursiveComparison().isEqualTo(createEntity(7L));
+        assertThat(result).isEqualTo(createDto(ID));
     }
 
     @Test
@@ -101,49 +94,5 @@ class BeerServiceImplTest {
         // 2. WHEN / 3. THEN
         assertThatThrownBy(() -> sut.save(dto))
                 .isInstanceOf(IllegalStateException.class).hasMessage("db");
-    }
-
-    @Test
-    @DisplayName("update aún no implementado: debe devolver null sin tocar el repositorio")
-    void givenDto_whenUpdate_thenReturnsNull() {
-        // 2. WHEN
-        BeerDTO result = sut.update(createDto(ID));
-
-        // 3. THEN
-        assertThat(result).isNull();
-        verifyNoInteractions(beerRepository);
-    }
-
-    @Test
-    @DisplayName("delete aún no implementado: debe devolver null sin tocar el repositorio")
-    void givenDto_whenDelete_thenReturnsNull() {
-        // 2. WHEN
-        BeerDTO result = sut.delete(createDto(ID));
-
-        // 3. THEN
-        assertThat(result).isNull();
-        verifyNoInteractions(beerRepository);
-    }
-
-    @Test
-    @DisplayName("findAll aún no implementado: debe devolver lista vacía")
-    void whenFindAll_thenReturnsEmptyList() {
-        // 2. WHEN
-        List<BeerDTO> result = sut.findAll();
-
-        // 3. THEN
-        assertThat(result).isEmpty();
-        verifyNoInteractions(beerRepository);
-    }
-
-    @Test
-    @DisplayName("findById aún no implementado: debe devolver null")
-    void givenId_whenFindById_thenReturnsNull() {
-        // 2. WHEN
-        BeerDTO result = sut.findById(ID);
-
-        // 3. THEN
-        assertThat(result).isNull();
-        verifyNoInteractions(beerRepository);
     }
 }

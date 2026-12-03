@@ -36,10 +36,10 @@ class AlcoholicDrinkTest {
     static Stream<Arguments> bebidas() {
         return Stream.of(
                 Arguments.of(new Beer(), "Selling beer in schedule"),
-                Arguments.of(new ArtisanBeer(), "Selling Artisal beer in schedule"),
+                Arguments.of(new ArtisanBeer(), "Selling Artisan beer in schedule"),
                 Arguments.of(new ComercialBeer(), "Selling Comercial beer in schedule"),
                 Arguments.of(new Tequila(), "Selling Tequila in schedule"),
-                Arguments.of(new Gatorade(), "Selling Tequila in schedule")
+                Arguments.of(new Gatorade(), "Selling Gatorade in schedule")
         );
     }
 

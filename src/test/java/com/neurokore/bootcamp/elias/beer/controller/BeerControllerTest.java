@@ -59,18 +59,20 @@ class BeerControllerTest {
     }
 
     @Test
-    @DisplayName("Debe editar la cerveza delegando en save del servicio (no en update)")
-    void givenValidDto_whenEditBeer_thenDelegatesToSaveAndReturnsResult() {
+    @DisplayName("Debe editar la cerveza delegando en update del servicio")
+    void givenValidDto_whenEditBeer_thenDelegatesToUpdateAndReturnsResult() {
         // 1. GIVEN
         BeerDTO entrada = createDto(ID);
-        given(beerService.save(entrada)).willReturn(entrada);
+        BeerDTO actualizada = createDto(ID);
+        actualizada.setBrand("Victoria");
+        given(beerService.update(entrada)).willReturn(actualizada);
 
         // 2. WHEN
         BeerDTO result = sut.editBeer(entrada);
 
         // 3. THEN
-        assertThat(result).isEqualTo(entrada);
-        then(beerService).should().save(entrada);
+        assertThat(result).isEqualTo(actualizada);
+        then(beerService).should().update(entrada);
         verifyNoMoreInteractions(beerService);
     }
 
@@ -83,6 +85,18 @@ class BeerControllerTest {
 
         // 2. WHEN / 3. THEN
         assertThatThrownBy(() -> sut.createBeer(entrada))
+                .isInstanceOf(IllegalStateException.class).hasMessage("error");
+    }
+
+    @Test
+    @DisplayName("Debe propagar la excepción cuando el servicio falla al editar")
+    void givenServiceFails_whenEditBeer_thenPropagatesException() {
+        // 1. GIVEN
+        BeerDTO entrada = createDto(ID);
+        given(beerService.update(entrada)).willThrow(new IllegalStateException("error"));
+
+        // 2. WHEN / 3. THEN
+        assertThatThrownBy(() -> sut.editBeer(entrada))
                 .isInstanceOf(IllegalStateException.class).hasMessage("error");
     }
 }

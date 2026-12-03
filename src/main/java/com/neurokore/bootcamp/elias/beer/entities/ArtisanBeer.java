@@ -19,7 +19,7 @@ public class ArtisanBeer extends Beer {
      * Imprime en consola que se vende una cerveza artesanal en horario programado.
      */
     public void scheduleSell() {
-        System.out.println("Selling Artisal beer in schedule");
+        System.out.println("Selling Artisan beer in schedule");
     }
 
 }
