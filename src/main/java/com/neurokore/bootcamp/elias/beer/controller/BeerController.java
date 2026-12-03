@@ -33,7 +33,7 @@ public class BeerController {
      * @return la cerveza registrada {@link BeerDTO}
      */
     @PostMapping
-    public BeerDTO createBeer(BeerDTO beerDTO) {
+    public BeerDTO createBeer(@RequestBody BeerDTO beerDTO) {
         return beerService.save(beerDTO);
     }
 
@@ -41,11 +41,10 @@ public class BeerController {
      * Edita una cerveza existente.
      *
      * @param beerDTO datos actualizados de la cerveza {@link BeerDTO}
-     * @return la cerveza guardada {@link BeerDTO}
+     * @return la cerveza actualizada {@link BeerDTO}
      */
-    @RequestMapping(method = RequestMethod.PUT)
     @PutMapping
-    public BeerDTO editBeer(BeerDTO beerDTO) {
-        return beerService.save(beerDTO);
+    public BeerDTO editBeer(@RequestBody BeerDTO beerDTO) {
+        return beerService.update(beerDTO);
     }
 }

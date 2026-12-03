@@ -37,16 +37,50 @@ public class BeerServiceImpl implements BeerService {
      */
     @Override
     public BeerDTO save(BeerDTO beerDTO) {
+        BeerEntity entitySaved = beerRepository.save(toEntity(beerDTO));
+        return toDTO(entitySaved);
+    }
 
-        BeerEntity beerEntity =  new BeerEntity();
-        beerEntity.setId(beerDTO.getId());
+    /**
+     * Convierte un {@link BeerDTO} en su {@link BeerEntity}.
+     *
+     * @param dto DTO de origen
+     * @return entidad con los datos del DTO
+     */
+    private BeerEntity toEntity(BeerDTO dto) {
+        BeerEntity entity = new BeerEntity();
+        entity.setId(dto.getId());
+        entity.setBrand(dto.getBrand());
+        entity.setCompany(dto.getCompany());
+        entity.setType(dto.getType());
+        entity.setColor(dto.getColor());
+        entity.setMililiters(dto.getMililiters());
+        entity.setAbv(dto.getAbv());
+        entity.setFlavour(dto.getFlavour());
+        entity.setOlor(dto.getOlor());
+        entity.setPaisDeOrigen(dto.getPaisOrigen());
+        return entity;
+    }
 
-        BeerEntity entitySaved =  beerRepository.save(beerEntity);
-
-        BeerDTO beerSaved = new BeerDTO();
-        beerSaved.setId(entitySaved.getId());
-
-        return beerSaved;
+    /**
+     * Convierte una {@link BeerEntity} en su {@link BeerDTO}.
+     *
+     * @param entity entidad de origen
+     * @return DTO con los datos de la entidad
+     */
+    private BeerDTO toDTO(BeerEntity entity) {
+        BeerDTO dto = new BeerDTO();
+        dto.setId(entity.getId());
+        dto.setBrand(entity.getBrand());
+        dto.setCompany(entity.getCompany());
+        dto.setType(entity.getType());
+        dto.setColor(entity.getColor());
+        dto.setMililiters(entity.getMililiters());
+        dto.setAbv(entity.getAbv());
+        dto.setFlavour(entity.getFlavour());
+        dto.setOlor(entity.getOlor());
+        dto.setPaisOrigen(entity.getPaisDeOrigen());
+        return dto;
     }
 
     /**

@@ -10,10 +10,10 @@ package com.neurokore.bootcamp.elias.beer.entities;
 public  class Gatorade implements AlcoholicDrink {
 
     /**
-     * Imprime en consola el mensaje "Selling Tequila in schedule".
+     * Imprime en consola el mensaje "Selling Gatorade in schedule".
      */
     public void scheduleSell() {
-        System.out.println("Selling Tequila in schedule");
+        System.out.println("Selling Gatorade in schedule");
     }
 
 
