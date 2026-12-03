@@ -1,4 +1,4 @@
-services:
+hnservices:
   postgres:
     image: postgres:16
     container_name: bootcamp-elias-postgres
